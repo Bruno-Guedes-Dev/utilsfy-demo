@@ -4,158 +4,431 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Utilsfy — site de exemplo com marcações online</title>
+<meta name="theme-color" content="#14204a">
+<title>Barbearia Utilsfy — site de exemplo com marcações online</title>
+<link rel="preload" as="image" href="img/hero.webp">
 <style>
 :root {
-    --fundo: #faf7f2;
+    --marinho: #14204a;
+    --noite: #0d1533;
+    --ouro: #d4a64a;
+    --ouro-claro: #ecd29a;
+    --creme: #f7f3ea;
     --papel: #ffffff;
-    --tinta: #1f2430;
-    --tinta-2: #5b6272;
-    --linha: #e4ddd1;
-    --marca: #1f2430;
-    --quente: #c9783f;
+    --tinta: #1a1f2e;
+    --tinta-2: #5d6475;
+    --linha: #e6dfd0;
+    --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body {
     margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--sans);
     font-size: 17px;
-    line-height: 1.6;
+    line-height: 1.65;
     color: var(--tinta);
-    background: var(--fundo);
+    background: var(--creme);
 }
+img { display: block; max-width: 100%; }
 a { color: inherit; }
 
-/* Faixa fixa: o site diz o que é, sempre. */
+/* Faixa: o site diz o que é. */
 .faixa {
-    position: sticky; top: 0; z-index: 10;
-    padding: 8px 16px;
-    font-size: 14px; text-align: center;
-    color: #fff; background: var(--quente);
+    padding: 7px 16px;
+    font-size: 13px; text-align: center;
+    color: var(--marinho); background: var(--ouro-claro);
 }
-.faixa a { color: #fff; font-weight: 600; }
+.faixa a { font-weight: 700; }
 
+/* Cabeçalho */
 .topo {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-    max-width: 1040px; margin: 0 auto; padding: 20px 16px;
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(13, 21, 51, .92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(212, 166, 74, .25);
 }
-.logo { font-size: 20px; font-weight: 800; letter-spacing: .02em; text-decoration: none; }
-.logo span { color: var(--quente); }
-.nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px; }
-.nav a { text-decoration: none; color: var(--tinta-2); }
-.nav a:hover { color: var(--tinta); }
+.topo-in {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    max-width: 1120px; margin: 0 auto; padding: 10px 20px;
+}
+.marca { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+.marca img { width: 48px; height: 48px; border-radius: 50%; }
+.marca b { display: block; font-family: var(--serif); font-size: 20px; line-height: 1.1; }
+.marca small { display: block; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--ouro); }
+.nav { display: flex; align-items: center; gap: 22px; font-size: 15px; }
+.nav a { text-decoration: none; color: #cdd3e6; }
+.nav a:hover { color: #fff; }
+.nav .cta-nav {
+    padding: 9px 18px; border-radius: 999px;
+    font-weight: 700; color: var(--noite); background: var(--ouro);
+}
+.nav .cta-nav:hover { color: var(--noite); background: var(--ouro-claro); }
+@media (max-width: 760px) { .nav a:not(.cta-nav) { display: none; } }
 
+/* Hero */
 .hero {
-    padding: 72px 16px 88px;
-    text-align: center;
-    color: #fff;
+    position: relative;
+    min-height: min(88vh, 760px);
+    display: grid; place-items: center;
+    padding: 96px 20px 120px;
+    text-align: center; color: #fff;
+    background: var(--noite) url("img/hero.webp") 58% 40% / cover no-repeat;
+    isolation: isolate;
+}
+.hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
     background:
-        radial-gradient(circle at 20% 20%, rgba(201, 120, 63, .55), transparent 45%),
-        radial-gradient(circle at 85% 75%, rgba(92, 122, 160, .45), transparent 50%),
-        linear-gradient(135deg, #1f2430, #343b4d);
+        linear-gradient(180deg, rgba(13, 21, 51, .35) 0%, rgba(13, 21, 51, .55) 55%, rgba(13, 21, 51, .92) 100%),
+        radial-gradient(circle at 50% 35%, transparent 0%, rgba(13, 21, 51, .35) 75%);
 }
-.hero h1 { margin: 0 0 12px; font-size: clamp(30px, 6vw, 52px); line-height: 1.15; }
-.hero p { max-width: 620px; margin: 0 auto 28px; font-size: 18px; color: #e3e6ee; }
+.hero-in { max-width: 760px; }
+@media (max-width: 760px) { .hero { background-position: 50% 78%; } }
+.selo {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-bottom: 22px; padding: 6px 16px;
+    font-size: 12px; letter-spacing: .24em; text-transform: uppercase;
+    color: var(--ouro-claro);
+    border: 1px solid rgba(212, 166, 74, .55); border-radius: 999px;
+}
+.hero h1 {
+    margin: 0 0 18px;
+    font-family: var(--serif); font-weight: 700;
+    font-size: clamp(38px, 7vw, 72px); line-height: 1.05;
+    text-shadow: 0 2px 30px rgba(0, 0, 0, .4);
+}
+.hero h1 em { font-style: italic; color: var(--ouro); }
+.hero p { max-width: 560px; margin: 0 auto 34px; font-size: 19px; color: #e4e8f3; }
+.botoes { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 .botao {
-    display: inline-block; padding: 14px 28px;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 30px; border-radius: 999px;
     font-size: 17px; font-weight: 700; text-decoration: none;
-    color: var(--tinta); background: #fff; border-radius: 999px;
+    color: var(--noite); background: var(--ouro);
+    box-shadow: 0 10px 30px rgba(212, 166, 74, .35);
+    transition: transform .15s, background .15s;
+}
+.botao:hover { transform: translateY(-2px); background: var(--ouro-claro); }
+.botao.fantasma { color: #fff; background: transparent; border: 1px solid rgba(255, 255, 255, .45); box-shadow: none; }
+.botao.fantasma:hover { background: rgba(255, 255, 255, .1); }
+
+/* Fita de factos */
+.factos {
+    position: relative; z-index: 2;
+    max-width: 960px; margin: -56px auto 0; padding: 0 20px;
+}
+.factos-in {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    background: var(--papel); border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(13, 21, 51, .15);
+    overflow: hidden;
+}
+.facto { padding: 22px 20px; text-align: center; }
+.facto + .facto { border-left: 1px solid var(--linha); }
+.facto b { display: block; font-family: var(--serif); font-size: 22px; color: var(--marinho); }
+.facto span { font-size: 14px; color: var(--tinta-2); }
+@media (max-width: 640px) {
+    .factos-in { grid-template-columns: 1fr; }
+    .facto { padding: 14px 20px; }
+    .facto + .facto { border-left: 0; border-top: 1px solid var(--linha); }
 }
 
-.seccao { max-width: 1040px; margin: 0 auto; padding: 64px 16px; }
-.seccao h2 { margin: 0 0 8px; font-size: 28px; }
-.seccao .sub { margin: 0 0 32px; color: var(--tinta-2); }
-
-.grelha { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-.cartao { padding: 22px; background: var(--papel); border: 1px solid var(--linha); border-radius: 14px; }
-.cartao h3 { margin: 0 0 6px; font-size: 18px; }
-.cartao p { margin: 0; font-size: 15px; color: var(--tinta-2); }
-.cartao .forma {
-    width: 44px; height: 44px; margin-bottom: 14px; border-radius: 12px;
-    background: linear-gradient(135deg, var(--quente), #e8b98f);
+/* Secções */
+.seccao { max-width: 1120px; margin: 0 auto; padding: 96px 20px; }
+.titulo { text-align: center; margin-bottom: 48px; }
+.titulo small {
+    display: block; margin-bottom: 8px;
+    font-size: 12px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--ouro);
 }
-.cartao:nth-child(2) .forma { border-radius: 50%; background: linear-gradient(135deg, #5c7aa0, #a9bdd6); }
-.cartao:nth-child(3) .forma { border-radius: 12px 50% 12px 50%; background: linear-gradient(135deg, #5d8a6a, #b3d1ba); }
+.titulo h2 { margin: 0; font-family: var(--serif); font-size: clamp(30px, 4.5vw, 44px); line-height: 1.15; color: var(--marinho); }
+.titulo p { max-width: 600px; margin: 12px auto 0; color: var(--tinta-2); }
+.ornamento { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; color: var(--ouro); }
+.ornamento::before, .ornamento::after { content: ""; width: 48px; height: 1px; background: currentColor; }
 
-.marcar { background: var(--papel); border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); }
-.marcar .seccao { max-width: 720px; }
-.moldura { border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; }
-.nota { margin: 14px 0 0; font-size: 14px; color: var(--tinta-2); }
+/* A casa */
+.sobre { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.sobre-foto { position: relative; isolation: isolate; }
+.sobre-foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; }
+.sobre-foto::after {
+    content: ""; position: absolute; inset: 18px -18px -18px 18px; z-index: -1;
+    border: 2px solid var(--ouro); border-radius: 18px;
+}
+.sobre-texto h2 { margin: 0 0 16px; font-family: var(--serif); font-size: clamp(30px, 4vw, 40px); line-height: 1.15; color: var(--marinho); }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--ouro); }
+.lista { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.lista li { display: flex; gap: 12px; align-items: center; }
+.lista li::before {
+    content: "✂"; flex: none; display: grid; place-items: center;
+    width: 28px; height: 28px; border-radius: 50%;
+    font-size: 14px; color: var(--marinho); background: var(--ouro-claro);
+}
+@media (max-width: 820px) {
+    .sobre { grid-template-columns: 1fr; gap: 48px; }
+    .sobre-foto { margin-right: 18px; }
+}
 
-.contactos { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-.contactos dt { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-2); }
-.contactos dd { margin: 2px 0 0; font-weight: 600; }
+/* Preçário */
+.precos-fundo { background: var(--marinho); color: #fff; position: relative; overflow: hidden; }
+.precos-fundo::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+        radial-gradient(circle at 10% 0%, rgba(212, 166, 74, .18), transparent 40%),
+        radial-gradient(circle at 95% 100%, rgba(212, 166, 74, .12), transparent 45%);
+}
+.precos-fundo .seccao { position: relative; }
+.precos-fundo .titulo h2 { color: #fff; }
+.precos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 56px; max-width: 900px; margin: 0 auto; }
+.preco { display: flex; align-items: baseline; gap: 10px; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.preco span { font-size: 17px; }
+.preco small { display: block; font-size: 13px; color: #9ea8c6; }
+.preco i { flex: 1; min-width: 20px; border-bottom: 1px dotted rgba(212, 166, 74, .5); transform: translateY(-5px); }
+.preco b { font-family: var(--serif); font-size: 22px; color: var(--ouro); white-space: nowrap; }
+@media (max-width: 720px) { .precos { grid-template-columns: 1fr; } }
+.precos-cta { margin-top: 48px; text-align: center; }
 
-.rodape { padding: 28px 16px; font-size: 14px; text-align: center; color: var(--tinta-2); }
+/* Galeria: 1 alta à esquerda + 4 em grelha */
+.galeria { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 240px; gap: 14px; }
+.galeria figure { position: relative; margin: 0; overflow: hidden; border-radius: 14px; }
+.galeria figure:first-child { grid-row: span 2; }
+.galeria img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.galeria figure:hover img { transform: scale(1.05); }
+.galeria figcaption {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 28px 16px 12px;
+    font-size: 14px; font-weight: 600; color: #fff;
+    background: linear-gradient(transparent, rgba(13, 21, 51, .85));
+}
+@media (max-width: 760px) {
+    .galeria { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; }
+}
+
+/* Marcar (o widget) */
+.marcar { background: linear-gradient(180deg, var(--creme), #efe8d8); }
+.marcar .seccao { max-width: 760px; }
+.moldura {
+    padding: 10px;
+    background: var(--papel);
+    border-radius: 22px;
+    box-shadow: 0 30px 70px rgba(13, 21, 51, .16), 0 0 0 1px rgba(212, 166, 74, .35);
+}
+.moldura > div { border-radius: 14px; overflow: hidden; }
+.garantias { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin: 26px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--tinta-2); }
+.garantias li::before { content: "✓ "; font-weight: 700; color: var(--ouro); }
+
+/* Nota de demonstração, discreta */
+.nota-demo {
+    margin: 28px 0 0; padding: 14px 18px;
+    font-size: 14px; color: var(--tinta-2);
+    background: rgba(255, 255, 255, .6); border: 1px dashed var(--ouro); border-radius: 12px;
+}
+
+/* Horário */
+.visita { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.cartao { padding: 32px; background: var(--papel); border-radius: 18px; border: 1px solid var(--linha); }
+.cartao h3 { margin: 0 0 18px; font-family: var(--serif); font-size: 24px; color: var(--marinho); }
+.horario { width: 100%; border-collapse: collapse; font-size: 16px; }
+.horario td { padding: 9px 0; border-bottom: 1px solid var(--linha); vertical-align: top; }
+.horario td:last-child { text-align: right; font-weight: 600; }
+.horario .fechado td:last-child { color: var(--tinta-2); font-weight: 400; }
+.cartao p { margin: 0 0 14px; color: var(--tinta-2); }
+@media (max-width: 760px) { .visita { grid-template-columns: 1fr; } .cartao { padding: 24px; } }
+
+/* Rodapé */
+.rodape { padding: 48px 20px 110px; text-align: center; color: #9ea8c6; background: var(--noite); font-size: 14px; }
+.rodape img { width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 50%; }
+.rodape a { color: var(--ouro-claro); }
+.rodape p { margin: 6px 0; }
+
+/* Botão fixo no telemóvel */
+.marcar-fixo {
+    position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 30;
+    display: none; justify-content: center;
+    padding: 15px; border-radius: 999px;
+    font-weight: 800; text-decoration: none;
+    color: var(--noite); background: var(--ouro);
+    box-shadow: 0 12px 30px rgba(13, 21, 51, .35);
+    transition: opacity .2s, transform .2s;
+}
+.marcar-fixo.escondido { opacity: 0; transform: translateY(20px); pointer-events: none; }
+@media (max-width: 760px) { .marcar-fixo { display: flex; } }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .galeria img, .botao, .marcar-fixo { transition: none; }
+}
 </style>
 </head>
 <body>
 
 <div class="faixa">
-    Demonstração do widget de marcações do <a href="https://utilsfy.com/para-empresas">Utilsfy</a>.
-    Este site é um exemplo, não um negócio real.
+    Site de exemplo do <a href="https://utilsfy.com/para-empresas">widget de marcações do Utilsfy</a>.
+    A barbearia não é real.
 </div>
 
-<div class="topo">
-    <a class="logo" href="#">site<span>.</span>exemplo</a>
-    <nav class="nav">
-        <a href="#sobre">Sobre</a>
-        <a href="#servicos">Serviços</a>
-        <a href="#marcar">Marcar</a>
-        <a href="#contactos">Contactos</a>
-    </nav>
-</div>
+<header class="topo">
+    <div class="topo-in">
+        <a class="marca" href="#">
+            <img src="img/logo.webp" alt="" width="48" height="48">
+            <span><b>Barbearia Utilsfy</b><small>Vila Real</small></span>
+        </a>
+        <nav class="nav">
+            <a href="#sobre">A casa</a>
+            <a href="#precos">Preços</a>
+            <a href="#galeria">Galeria</a>
+            <a href="#visita">Horário</a>
+            <a class="cta-nav" href="#marcar">Marcar</a>
+        </nav>
+    </div>
+</header>
 
 <section class="hero">
-    <h1>O site do teu negócio,<br>com marcações online</h1>
-    <p>Esta página mostra como fica o formulário de marcações do Utilsfy dentro de um site que já existe. O cliente marca aqui, sem sair do teu site.</p>
-    <a class="botao" href="#marcar">Marcar agora</a>
-</section>
-
-<section class="seccao" id="sobre">
-    <h2>Sobre</h2>
-    <p class="sub">Aqui estaria a apresentação do teu negócio.</p>
-    <p>Um site de um negócio costuma ter uma secção como esta: quem és, há quanto tempo trabalhas e o que te distingue. Nada disto muda quando juntas as marcações online. O formulário entra numa secção própria, mais abaixo, com as cores que escolheres.</p>
-</section>
-
-<section class="seccao" id="servicos">
-    <h2>Serviços</h2>
-    <p class="sub">Os serviços que aparecem no formulário são os que definires na tua área de empresas.</p>
-    <div class="grelha">
-        <div class="cartao"><div class="forma"></div><h3>Serviço de exemplo</h3><p>Cada serviço tem um nome e uma duração. As horas livres calculam-se a partir daí.</p></div>
-        <div class="cartao"><div class="forma"></div><h3>O teu horário</h3><p>O formulário só oferece horas dentro do horário da tua ficha, fora das férias e das pausas que marcares.</p></div>
-        <div class="cartao"><div class="forma"></div><h3>Uma só agenda</h3><p>As marcações feitas aqui, na ficha do Utilsfy e as que registas por telefone ficam todas na mesma lista.</p></div>
+    <div class="hero-in">
+        <div class="selo">✂ Barbearia · Vila Real</div>
+        <h1>Corte, barba<br>e <em>navalha</em></h1>
+        <p>Corte masculino à tesoura e à máquina, barba à navalha com toalha quente. Escolhe o serviço e a hora, e marca aqui mesmo.</p>
+        <div class="botoes">
+            <a class="botao" href="#marcar">Marcar online</a>
+            <a class="botao fantasma" href="#precos">Ver preços</a>
+        </div>
     </div>
 </section>
 
-<div class="marcar">
-    <section class="seccao" id="marcar">
-        <h2>Marcar</h2>
-        <p class="sub">O que está dentro da moldura é o widget. O resto da página é o site.</p>
+<div class="factos">
+    <div class="factos-in">
+        <div class="facto"><b>Online</b><span>marcações a qualquer hora</span></div>
+        <div class="facto"><b>8 serviços</b><span>do corte à sobrancelha</span></div>
+        <div class="facto"><b>Seg–Sáb</b><span>no centro de Vila Real</span></div>
+    </div>
+</div>
+
+<section class="seccao" id="sobre">
+    <div class="sobre">
+        <div class="sobre-foto">
+            <img src="img/1-o-espaco.webp" alt="Cadeira de barbeiro clássica e espelhos de madeira" width="720" height="960" loading="lazy">
+        </div>
+        <div class="sobre-texto">
+            <div class="kicker">A casa</div>
+            <h2>Corte e barba no centro da cidade</h2>
+            <p>Barbearia no centro de Vila Real dedicada ao corte masculino e ao cuidado da barba. As marcações fazem-se nesta página, com escolha do serviço, do dia e da hora.</p>
+            <ul class="lista">
+                <li>Corte à tesoura e à máquina</li>
+                <li>Barba à navalha com toalha quente</li>
+                <li>Aparar e desenhar a barba</li>
+                <li>Corte para crianças até aos 12 anos</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<div class="precos-fundo" id="precos">
+    <section class="seccao">
+        <div class="titulo">
+            <small>Preçário</small>
+            <h2>Serviços e preços</h2>
+            <div class="ornamento">✂</div>
+        </div>
+        <div class="precos">
+            <div class="preco"><span>Corte masculino</span><i></i><b>12 €</b></div>
+            <div class="preco"><span>Corte + barba</span><i></i><b>18 €</b></div>
+            <div class="preco"><span>Corte à máquina</span><i></i><b>9 €</b></div>
+            <div class="preco"><span>Barba à navalha<small>com toalha quente</small></span><i></i><b>10 €</b></div>
+            <div class="preco"><span>Corte criança<small>até 12 anos</small></span><i></i><b>8 €</b></div>
+            <div class="preco"><span>Aparar barba</span><i></i><b>6 €</b></div>
+            <div class="preco"><span>Lavagem capilar</span><i></i><b>4 €</b></div>
+            <div class="preco"><span>Sobrancelha</span><i></i><b>3 €</b></div>
+        </div>
+        <div class="precos-cta"><a class="botao" href="#marcar">Escolher serviço e hora</a></div>
+    </section>
+</div>
+
+<section class="seccao" id="galeria">
+    <div class="titulo">
+        <small>Galeria</small>
+        <h2>Na cadeira</h2>
+        <div class="ornamento">✂</div>
+    </div>
+    <div class="galeria">
+        <figure><img src="img/3-acabamento-com-navalha.webp" alt="" loading="lazy"><figcaption>Acabamento com navalha</figcaption></figure>
+        <figure><img src="img/2-corte-a-tesoura.webp" alt="" loading="lazy"><figcaption>Corte à tesoura</figcaption></figure>
+        <figure><img src="img/6-desenho-da-barba.webp" alt="" loading="lazy"><figcaption>Desenho da barba</figcaption></figure>
+        <figure><img src="img/4-detalhe-do-corte.webp" alt="" loading="lazy"><figcaption>Detalhe do corte</figcaption></figure>
+        <figure><img src="img/5-secagem-e-styling.webp" alt="" loading="lazy"><figcaption>Secagem e styling</figcaption></figure>
+    </div>
+</section>
+
+<div class="marcar" id="marcar">
+    <section class="seccao">
+        <div class="titulo">
+            <small>Marcações online</small>
+            <h2>Marca a tua hora</h2>
+            <p>Escolhe o serviço, o dia e uma hora livre, sem telefonar.</p>
+        </div>
 
         <div class="moldura">
             <div data-utilsfy-marcacoes="utilsfy-vila-real"></div>
         </div>
         <script async src="https://utilsfy.com/embed/marcacoes.js"></script>
 
-        <p class="nota">O widget só está ligado durante as demonstrações. Fora delas mostra «As marcações online não estão disponíveis de momento».</p>
+        <ul class="garantias">
+            <li>Só aparecem horas livres</li>
+            <li>Sem criar conta</li>
+            <li>Lembrete antes da hora</li>
+        </ul>
+
+        <p class="nota-demo">
+            <strong>Demonstração:</strong> o que está dentro da moldura é o widget do Utilsfy; o resto é o site da barbearia.
+            A marcação feita aqui cai na mesma agenda que as feitas na ficha do Utilsfy e as registadas ao telefone.
+            O widget só está ligado durante as demonstrações.
+        </p>
     </section>
 </div>
 
-<section class="seccao" id="contactos">
-    <h2>Contactos</h2>
-    <p class="sub">Aqui estariam a morada, o telefone e o horário do teu negócio.</p>
-    <dl class="contactos">
-        <div><dt>Morada</dt><dd>Rua de exemplo, Vila Real</dd></div>
-        <div><dt>Telefone</dt><dd>—</dd></div>
-        <div><dt>Horário</dt><dd>O da tua ficha</dd></div>
-    </dl>
+<section class="seccao" id="visita">
+    <div class="titulo">
+        <small>Visita</small>
+        <h2>Horário</h2>
+        <div class="ornamento">✂</div>
+    </div>
+    <div class="visita">
+        <div class="cartao">
+            <h3>Quando estamos abertos</h3>
+            <table class="horario">
+                <tr><td>Segunda a sexta</td><td>09:00–13:00<br>14:30–19:30</td></tr>
+                <tr><td>Sábado</td><td>09:00–13:00</td></tr>
+                <tr class="fechado"><td>Domingo</td><td>Fechado</td></tr>
+            </table>
+        </div>
+        <div class="cartao">
+            <h3>Onde</h3>
+            <p>Centro de Vila Real (morada de exemplo).</p>
+            <p>Para garantires a hora, marca online: vês logo as horas livres e escolhes a que te dá jeito.</p>
+            <a class="botao" href="#marcar">Marcar online</a>
+        </div>
+    </div>
 </section>
 
 <footer class="rodape">
-    Site de exemplo feito pelo <a href="https://utilsfy.com">Utilsfy</a> para mostrar o widget de marcações.
+    <img src="img/logo.webp" alt="Barbearia Utilsfy" width="72" height="72" loading="lazy">
+    <p>Barbearia Utilsfy · site de exemplo</p>
+    <p>Feito pelo <a href="https://utilsfy.com/para-empresas">Utilsfy</a> para mostrar as marcações online no site de um negócio.</p>
+    <p>Fotografias CC0 da Wikimedia Commons (<a href="https://github.com/Bruno-Guedes-Dev/utilsfy-demo/blob/main/CREDITS.md">créditos</a>).</p>
 </footer>
+
+<a class="marcar-fixo" href="#marcar">Marcar online</a>
+
+<script>
+// Esconde o botão fixo quando a secção de marcação está à vista.
+(function () {
+    var botao = document.querySelector('.marcar-fixo');
+    var alvo = document.getElementById('marcar');
+    if (!botao || !alvo || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (e) {
+        botao.classList.toggle('escondido', e[0].isIntersecting);
+    }, { threshold: 0.15 }).observe(alvo);
+})();
+</script>
 
 </body>
 </html>
